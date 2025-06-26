@@ -14,9 +14,9 @@
   },
   "scripts": {
     "generate": "node scripts/generate-git-commit-info.js",
-    "build": "node scripts/build.js",
-    "build:sandbox": "node scripts/build_sandbox.js",
-    "build:all": "npm run build && npm run build:sandbox",
+    "build": "node init && node scripts/build.js",
+    "build:sandbox": "node init && node scripts/build_sandbox.js",
+    "build:all": "node init && npm run build && npm run build:sandbox",
     "clean": "node scripts/clean.js",
     "prepare": "npm run bundle",
     "test": "npm run test --workspaces",
@@ -26,7 +26,7 @@
     "test:integration:sandbox:none": "GEMINI_SANDBOX=false node integration-tests/run-tests.js",
     "test:integration:sandbox:docker": "GEMINI_SANDBOX=docker node integration-tests/run-tests.js",
     "test:integration:sandbox:podman": "GEMINI_SANDBOX=podman node integration-tests/run-tests.js",
-    "start": "node scripts/start.js",
+    "start": "node init && node scripts/start.js",
     "debug": "cross-env DEBUG=1 node --inspect-brk scripts/start.js",
     "lint:fix": "eslint . --fix && eslint integration-tests --fix",
     "lint": "eslint . --ext .ts,.tsx && eslint integration-tests",
@@ -39,16 +39,16 @@
     "auth": "npm run auth:npm && npm run auth:docker",
     "prerelease:dev": "npm run prerelease:version --workspaces && npm run prerelease:deps --workspaces",
     "bundle": "npm run generate && node esbuild.config.js && node scripts/copy_bundle_assets.js",
-    "build:cli": "npm run build --workspace packages/cli",
-    "build:core": "npm run build --workspace packages/core",
-    "build:packages": "npm run build:core && npm run build:cli",
-    "build:sandbox:fast": "node scripts/build_sandbox.js --skip-npm-install-build",
+    "build:cli": "node init && npm run build --workspace packages/cli",
+    "build:core": "node init && npm run build --workspace packages/core",
+    "build:packages": "node init && npm run build:core && npm run build:cli",
+    "build:sandbox:fast": "node init && node scripts/build_sandbox.js --skip-npm-install-build",
     "prepare:cli-packagejson": "node scripts/prepare-cli-packagejson.js",
     "publish:sandbox": "node scripts/publish-sandbox.js",
     "publish:npm": "npm publish --workspaces ${NPM_PUBLISH_TAG:+--tag=$NPM_PUBLISH_TAG} ${NPM_DRY_RUN:+--dry-run}",
     "publish:release": "npm run build:packages && npm run prepare:cli-packagejson && npm run build:sandbox:fast && npm run publish:sandbox && npm run publish:npm",
     "telemetry": "node scripts/telemetry.js",
-    "start:gcp": "concurrently --raw --kill-others \"npm run telemetry -- --target=gcp\" \"npm start\""
+    "start:gcp": "node init && concurrently --raw --kill-others \"npm run telemetry -- --target=gcp\" \"npm start\""
   },
   "bin": {
     "gemini": "bundle/gemini.js"

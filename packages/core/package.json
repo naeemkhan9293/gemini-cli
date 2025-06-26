@@ -5,8 +5,8 @@
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
-    "start": "node dist/src/index.js",
-    "build": "node ../../scripts/build_package.js",
+    "start": "node init && node dist/src/index.js",
+    "build": "node init && node ../../scripts/build_package.js",
     "clean": "rm -rf dist",
     "lint": "eslint . --ext .ts,.tsx",
     "format": "prettier --write .",
